@@ -61,7 +61,9 @@ export const createProduct = async (req, res) => {
 
 export const getProducts = async (req, res) => {
   try {
-    const products = await Product.find().sort({ createdAt: -1 });
+    const products = await Product.find()
+      .populate("category", "name")
+      .sort({ createdAt: -1 });
 
     return res
       .status(200)

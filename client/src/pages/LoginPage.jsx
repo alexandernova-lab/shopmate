@@ -1,13 +1,17 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { loginSchema } from "../schemas/authSchema";
 import { Link, useNavigate } from "react-router";
 import { loginUser } from "../api/authApi.js";
+import AuthContext from "../context/AuthContext.jsx";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+
+  // Auth Context
+  const { dispatch } = useContext(AuthContext);
 
   // Error
   const [serverError, setServerError] = useState("");
@@ -29,6 +33,12 @@ export default function LoginPage() {
     try {
       const result = await loginUser(data);
       console.log("Login success:", result);
+
+      // Set user token in localhost
+      dispatch({
+        type: "LOGIN",
+        payload: result.data,
+      });
 
       // Navigate to login page after successful registration
       navigate("/");

@@ -5,6 +5,7 @@ import MainLayout from "../layouts/MainLayout.jsx";
 import HomePage from "../pages/HomePage.jsx";
 import RegisterPage from "../pages/RegisterPage.jsx";
 import LoginPage from "../pages/LoginPage.jsx";
+import ProductsDetailPage from "../pages/ProductsDetailPage.jsx";
 
 const MainRoutes = () => {
   const router = createBrowserRouter([
@@ -15,6 +16,10 @@ const MainRoutes = () => {
         {
           index: true,
           element: <HomePage />,
+        },
+        {
+          path: "/products/:id",
+          element: <ProductsDetailPage />,
         },
       ],
     },

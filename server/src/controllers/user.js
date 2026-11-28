@@ -83,7 +83,9 @@ export const login = async (req, res) => {
       maxAge: 3 * 24 * 60 * 60 * 1000,
     });
 
-    return res.status(200).json({ message: "Login Success" });
+    return res
+      .status(200)
+      .json({ message: "Login Success", data: existingUser });
   } catch (error) {
     console.error("Login error:", error);
 
