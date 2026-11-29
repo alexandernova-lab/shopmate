@@ -1,24 +1,16 @@
 import { useEffect, useState } from "react";
 import {
   Box,
-  Container,
-  Typography,
-  IconButton,
   Button,
+  Container,
   Divider,
+  IconButton,
+  Typography,
 } from "@mui/material";
-import { ChevronLeft, ChevronRight, Remove, Add } from "@mui/icons-material";
+import { Add, ChevronLeft, ChevronRight, Remove } from "@mui/icons-material";
 import { useParams } from "react-router";
 import { getProductById } from "../api/productApi.js";
-
-// Static placeholder product data matching your screenshot
-// const PRODUCT = {
-//   name: "RGB Mechanical Keyboard",
-//   price: "$79.99",
-//   stock: 35,
-//   description: "Durable RGB mechanical keyboard",
-//   images: ["images[0]", "2", "3"],
-// };
+import { addToCart } from "../api/cartApi.js";
 
 export default function ProductDetailsPage() {
   const [product, setProduct] = useState({});
@@ -63,6 +55,16 @@ export default function ProductDetailsPage() {
 
   const handleIncreaseQty = () => {
     setQuantity((prev) => (prev < product.stock ? prev + 1 : prev));
+  };
+
+  // handle addToCart
+  const handleAddToCart = async () => {
+    try {
+      const response = await addToCart(product._id, quantity);
+      console.log(response.message);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   if (loading) {
@@ -310,6 +312,7 @@ export default function ProductDetailsPage() {
             {/* Add to Cart Button */}
             <Box sx={{ mt: 3 }}>
               <Button
+                onClick={handleAddToCart}
                 variant="contained"
                 fullWidth
                 disableElevation

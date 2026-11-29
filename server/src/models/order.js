@@ -19,6 +19,10 @@ const orderItemSchema = new Schema({
     required: true,
     min: 1,
   },
+  imageUrl: {
+    type: String,
+    required: true,
+  },
 });
 
 const orderSchema = new Schema(

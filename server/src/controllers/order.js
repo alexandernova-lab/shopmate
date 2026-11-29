@@ -24,7 +24,7 @@ export const createOrder = async (req, res) => {
 
       if (!product || !product.isActive) {
         return res.status(400).json({
-          message: "Product is available",
+          message: "Product is unavailable",
         });
       }
 
@@ -40,6 +40,7 @@ export const createOrder = async (req, res) => {
         name: product.name,
         price: product.price,
         quantity: item.quantity,
+        imageUrl: product.images[0].image_url,
       });
 
       //     Calculate total
@@ -78,7 +79,7 @@ export const getOrders = async (req, res) => {
   try {
     const orders = await Order.find({
       user: req.user._id,
-    });
+    }).sort({ createdAt: -1 });
 
     return res.status(200).json({
       message: "Orders retrieved successfully",

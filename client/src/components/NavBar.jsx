@@ -1,7 +1,10 @@
 import { useContext, useState } from "react";
-import { Menu, Close } from "@mui/icons-material";
+import { Close, Menu } from "@mui/icons-material";
 import AuthContext from "../context/AuthContext.jsx";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import { Badge, IconButton } from "@mui/material";
+import { logoutUser } from "../api/authApi.js";
 
 export default function Navbar() {
   // Auth Context
@@ -10,6 +13,9 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Cart Count
+  const [cartCount, setCartCount] = useState(0);
 
   //   Handle Logout
 
@@ -34,18 +40,15 @@ export default function Navbar() {
 
         {/* Center: Navigation Links */}
         <div className="hidden md:flex items-center gap-8 text-sm">
-          <a
-            href="/products"
-            className="text-text font-medium transition-colors"
-          >
+          <Link to={"/"} className="text-text font-medium transition-colors">
             Products
-          </a>
-          <a
-            href="/about"
+          </Link>
+          <Link
+            to={"/my-order"}
             className="text-muted hover:text-text transition-colors"
           >
-            About
-          </a>
+            Order
+          </Link>
           <a
             href="/contact"
             className="text-muted hover:text-text transition-colors"
@@ -73,12 +76,19 @@ export default function Navbar() {
             </>
           )}
           {user && (
-            <button
-              onClick={handleLogout}
-              className="px-4 py-2 text-sm font-medium bg-accent hover:bg-accent-hover text-on-accent rounded-[var(--radius-base)] transition-colors"
-            >
-              Logout
-            </button>
+            <>
+              <button
+                onClick={handleLogout}
+                className="px-4 py-2 text-sm font-medium bg-accent hover:bg-accent-hover text-on-accent rounded-[var(--radius-base)] transition-colors"
+              >
+                Logout
+              </button>
+              <IconButton LinkComponent={Link} to="/cart" color="inherit">
+                <Badge badgeContent={cartCount} color="primary">
+                  <ShoppingCartOutlinedIcon />
+                </Badge>
+              </IconButton>
+            </>
           )}
         </div>
 
